@@ -1,67 +1,124 @@
-# Vehicle Detection in Bad Weather
+# 🚗 Vehicle Detection in Bad Weather (YOLO26)
 
-A web-based computer vision application powered by **YOLO26** and **Streamlit** for detecting vehicles in challenging weather conditions.
+An interactive computer vision web application powered by **YOLO26** and **Streamlit** for detecting vehicles under challenging weather conditions.
 
-**Made by:** Radit (`24.K1.0042`) - Vincent (`24.K1.0065`) - Fico (`24.K3.0014`)
+**Live Demo:** [https://vehicle-detection-yolo26.streamlit.app/](https://vehicle-detection-yolo26.streamlit.app/)  
+**Presentation Deck:** [https://dwulx9v.shrz.in/](https://dwulx9v.shrz.in/)
 
-## 1. Project Overview
+**Made by:** Radit (`24.K1.0042`) · Vincent (`24.K1.0065`) · Fico (`24.K3.0014`)
 
-This application provides an interactive web interface to run object detection on road and traffic images using a pre-trained YOLO26 model (`best.pt`). Users can upload images, tune the detection confidence threshold, compare the original and annotated outputs side by side, inspect per-class analytics, and download the annotated result.
+---
 
-## 2. Project Objectives
+## 🧭 Background: Experiment Notebook & Presentation Deck
 
-- Demonstrate practical vehicle detection under adverse weather conditions using a lightweight YOLO26 checkpoint.
-- Provide a clean, responsive, and accessible web interface built with Streamlit.
-- Offer immediate visual and quantitative feedback (bounding boxes, confidence scores, class distribution, and inference timing).
-- Support zero-cost public deployment on **Streamlit Community Cloud**.
+Before building this web application, we conducted model benchmarking and dataset preparation to select the best lightweight detector for adverse weather:
 
-## 3. Features
+- 📓 **Experiment Notebook** ([`notebook/vehicle_detection_notebook.ipynb`](notebook/vehicle_detection_notebook.ipynb))  
+  Covers the end-to-end research and evaluation pipeline—data auditing, training/validation setup, and head-to-head comparison between **YOLOv8n**, **YOLO11n**, and **YOLO26n**—which served as the foundation for selecting `YOLO26n` (`best.pt`) for deployment.
+- 📊 **Presentation Deck** ([`presentation/vehicle_detection_deck.html`](presentation/vehicle_detection_deck.html) · [Live View](https://dwulx9v.shrz.in/))  
+  Summarizes the problem statement, methodology, comparative metrics across YOLOv8n, YOLO11n, and YOLO26n, and final conclusions before transitioning the winning model into this interactive Streamlit app.
 
-- **Image Upload**: Drag-and-drop or file selection supporting JPG, JPEG, and PNG images with input validation.
-- **Confidence Threshold Control**: Interactive slider (`0.05` to `0.95`, step `0.05`, default `0.25`) passed directly to YOLO26 inference.
-- **Side-by-Side Comparison**: Unmodified original image alongside the annotated detection result with bounding boxes, class labels, and confidence percentages.
-- **Analytics Dashboard**: Displays total detections, average confidence, selected threshold, unique detected classes, and model inference time in milliseconds.
-- **Vehicle Class Distribution Chart**: Dynamic bar chart counting detections per class using labels retrieved directly from the model.
-- **Detection Details Table**: Row-by-row breakdown of each detected object, its class, confidence percentage, and bounding box coordinates (`x1, y1, x2, y2`).
-- **Download Annotated Image**: One-click download of the processed result as `vehicle_detection_result.jpg` without re-running inference.
+---
 
-## 4. Technology Stack
+## ✨ Key Features
 
-- **Python**: Core application language
-- **Ultralytics**: YOLO26 model loading and inference
-- **Streamlit**: Interactive web interface, caching, and charts
-- **PyTorch & Torchvision**: Deep learning runtime backend
-- **OpenCV (headless)**: Color space conversion
-- **Pillow (PIL)**: Image loading, validation, and JPEG export
-- **NumPy & Pandas**: Array handling and tabular analytics
+- **Image Upload & Validation:** Drag-and-drop or browse JPG, JPEG, and PNG images (up to 5 MB per image) with format and dimension checks.
+- **Confidence Threshold Control:** Interactive slider (`0.05`–`0.95`, step `0.05`, default `0.25`) passed directly into YOLO26 inference.
+- **Side-by-Side Visual Comparison:** Unmodified original image alongside the annotated detection result with bounding boxes, class labels, and confidence scores.
+- **Analytics Dashboard:** Displays total detections, a dynamic vehicle class distribution bar chart, and a per-object detection details table (`No.`, `Class`, `Confidence`, `Bounding Box`).
+- **One-Click Download:** Export the annotated image as `vehicle_detection_result.jpg` without re-running inference.
 
-## 5. How to Use the Application
+---
 
-1. **Upload an Image**: Drag and drop a JPG, JPEG, or PNG image into the upload area, or click **Browse files**.
-2. **Set Confidence Threshold**: Adjust the slider (default `0.25`) to control how strictly detections are filtered.
-3. **Run Detection**: Click **Detect Vehicles** to run YOLO26 inference.
-4. **Inspect Results**: Review the side-by-side images, analytics KPI cards, class distribution chart, and detection details table.
-5. **Download**: Click **Download Annotated Image** to save `vehicle_detection_result.jpg`.
+## 🛠️ Technology Stack
 
-For local testing and Streamlit Community Cloud deployment instructions, see [deploy.md](deploy.md).
+| Layer | Technology |
+|---|---|
+| **Model & Inference** | Ultralytics YOLO26 (`best.pt`), PyTorch, Torchvision |
+| **Web Interface** | Streamlit |
+| **Image & Data Processing** | OpenCV (headless), Pillow (PIL), NumPy, Pandas |
+| **Hosting** | Streamlit Community Cloud |
 
-## 6. Model Information
+---
 
-- **Model File**: `best.pt` (~5.3 MB)
-- **Architecture**: YOLO26 (loaded via Ultralytics `YOLO`)
-- **Class Names**: Retrieved dynamically from `model.names` at runtime.
-- **Training Metrics, Dataset, & Hyperparameters**: Performance metrics (such as mAP, precision, recall), dataset details, and training parameters have not been provided for this checkpoint.
+## 📂 Project Structure
 
-## 7. Limitations
+```text
+vehicle-detection-yolo26/
+├── app.py                                      # Main Streamlit web application
+├── best.pt                                     # Pre-trained YOLO26 weights (~5.3 MB)
+├── requirements.txt                            # Python dependencies (CPU-only PyTorch)
+├── packages.txt                                # Linux system libs for OpenCV on cloud
+├── notebook/
+│   └── vehicle_detection_notebook.ipynb        # YOLOv8n vs YOLO11n vs YOLO26n experiment notebook
+├── presentation/
+│   └── vehicle_detection_deck.html             # Interactive 16:9 presentation deck
+└── README.md
+```
 
-- **CPU Inference Speed**: On Streamlit Community Cloud's free shared CPU tier, inference is slower than on dedicated GPU hardware.
-- **Sleep Policy**: Free-tier Streamlit apps may go to sleep after periods of inactivity and take a short time to wake up on the next visit.
-- **Confidence Sensitivity**: Very low thresholds may introduce false positives, while very high thresholds may miss partially occluded or distant vehicles in severe weather.
-- **Single-Image Processing**: The interface processes one uploaded image at a time.
+---
 
-## 8. Licensing Information
+## 💻 Running Locally
 
-- Application code in this repository is provided for demonstration and portfolio use.
-- **Ultralytics** is licensed under the AGPL-3.0 (or commercial Ultralytics license); refer to the [Ultralytics License](https://github.com/ultralytics/ultralytics/blob/main/LICENSE) for terms.
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/vinhartz06/vehicle-detection-yolo26.git
+   cd vehicle-detection-yolo26
+   ```
+
+2. **Create and activate a virtual environment:**
+
+   - **Windows (CMD):**
+     ```cmd
+     python -m venv .venv
+     .venv\Scripts\activate.bat
+     ```
+   - **Windows (PowerShell):**
+     ```powershell
+     python -m venv .venv
+     .\.venv\Scripts\Activate.ps1
+     ```
+   - **macOS / Linux:**
+     ```bash
+     python3 -m venv .venv
+     source .venv/bin/activate
+     ```
+
+3. **Install dependencies:**
+   ```bash
+   python -m pip install --upgrade pip
+   pip install -r requirements.txt
+   ```
+
+4. **Launch the Streamlit app:**
+   ```bash
+   streamlit run app.py
+   ```
+   Open the local URL printed in the terminal (typically `http://localhost:8501`).
+
+---
+
+## 📖 How to Use
+
+1. Upload a road or traffic image (JPG, JPEG, or PNG, max 5 MB).
+2. Adjust the **Confidence Threshold** slider (default `0.25`) to filter predictions.
+3. Click **Detect Vehicles** to run YOLO26 inference.
+4. Inspect the side-by-side results, **Total Detections** card, **Vehicle Class Distribution** chart, and **Detection Details** table.
+5. Click **Download Annotated Image** to save `vehicle_detection_result.jpg`.
+
+---
+
+## 🤖 Model Information & Limitations
+
+- **Checkpoint:** `best.pt` (~5.3 MB), loaded once and cached via `@st.cache_resource`.
+- **Class Names:** Retrieved dynamically from `model.names` at runtime.
+- **CPU Inference:** Hosted on Streamlit Community Cloud's free shared CPU tier; inference is slower than dedicated GPU hardware, and inactive apps may sleep until visited.
+- **Single-Image Mode:** Processes one uploaded image at a time (max 5 MB).
+
+---
+
+## 📄 Licensing
+
+- Application code in this repository is provided for portfolio and academic demonstration use.
+- **Ultralytics** is licensed under AGPL-3.0 (or a commercial Ultralytics license); see the [Ultralytics License](https://github.com/ultralytics/ultralytics/blob/main/LICENSE).
 - **Streamlit** is licensed under the Apache-2.0 License.
-- Users are responsible for ensuring compliance with the license terms of the underlying `best.pt` weights and any third-party dependencies.
