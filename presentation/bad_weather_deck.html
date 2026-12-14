@@ -108,10 +108,7 @@
         }
 
         .deck-controls {
-            position: fixed;
-            right: 18px;
-            bottom: 12px;
-            left: auto;
+            position: static;
             transform: none;
             z-index: 1000;
         }
@@ -692,7 +689,9 @@
             right: 18px;
             z-index: 1000;
             display: flex;
-            gap: 8px;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 6px;
         }
 
         .edit-hotzone {
@@ -746,9 +745,14 @@
     <div class="edit-hotzone" title="Hover or press E to edit text"></div>
     <button class="edit-toggle" id="editToggle" title="Toggle Edit Mode (E)">Edit Mode (E)</button>
 
-    <!-- PDF Export Button (top-right, hidden in print) -->
+    <!-- PDF Export & Slide Navigation Controls (top-right, hidden in print) -->
     <div class="hud-export-bar">
         <button class="ctrl-btn" id="btnExportPdf" title="Export 16:9 PDF (P)">Export PDF (P)</button>
+        <div class="deck-controls">
+            <button class="ctrl-btn" id="btnPrev" title="Previous Slide (Left Arrow)">◀</button>
+            <span id="slideCounter">01 / 10</span>
+            <button class="ctrl-btn" id="btnNext" title="Next Slide (Right Arrow / Space)">▶</button>
+        </div>
     </div>
 
     <div class="deck-viewport">
@@ -1456,13 +1460,6 @@
             </section>
 
         </main>
-    </div>
-
-    <!-- Bottom Navigation Chrome (outside fixed stage) -->
-    <div class="deck-controls">
-        <button class="ctrl-btn" id="btnPrev" title="Previous Slide (Left Arrow)">◀</button>
-        <span id="slideCounter">01 / 10</span>
-        <button class="ctrl-btn" id="btnNext" title="Next Slide (Right Arrow / Space)">▶</button>
     </div>
 
     <script>
